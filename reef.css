@@ -1,0 +1,51 @@
+/* Aquarium controls */
+.wide{grid-column:1/-1;scroll-margin-top:15px}
+.wide .bar button{font:700 14px "Segoe UI",sans-serif;width:auto;height:auto;padding:8px 16px;border-radius:24px}
+.wide .bar button:disabled{opacity:.7}
+/* Align the swim area with water_60.png. The cover image is 3:2.
+   Limit sky height on wide displays so fish still have room below the horizon. */
+@media(min-aspect-ratio: 5/3){body:before{background-size:100% 100%}}
+#water{position:fixed;inset:max(40%, min(26.67vw,44%)) 0 0;overflow:hidden;pointer-events:none;z-index:-1}
+.swimmer,.ornament{position:absolute;line-height:1;font-size:clamp(32px,5vw,76px);filter:drop-shadow(0 4px 3px #00395a44)}
+.swimmer{left:0;top:0;will-change:transform}
+.ornament{bottom:3%}
+#water img{display:block;width:1.25em;height:1em;object-fit:contain}
+#water img[hidden]{display:none}
+/* Keep the page in place so Home and Escape restore the previous scroll position. */
+body.diving{overflow:hidden}
+.diving>header,.diving>main,.diving>footer{visibility:hidden;pointer-events:none}
+#aquarium{position:fixed;z-index:2;top:3vh;left:50%;transform:translateX(-50%);width:min(390px,94%);max-height:90dvh;overflow:auto}
+#aquarium .bar{justify-content:space-between;gap:4px}
+#inventory{padding:10px;text-align:center}
+#inventory .strip{padding:10px}
+#inventory #collection{justify-content:center;padding:0}
+.pellet{position:absolute;top:0;border-radius:50%;width:7px;height:7px;background:#ffbf40;box-shadow:0 0 4px #713900}
+.strip,#collection{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:16px 20px}
+#collection{padding-block:0;gap:8px}
+#collection button{font-size:14px;padding:8px 12px;border-radius:18px;background:#fff9;border:1px solid #82bcce}
+#collection [aria-pressed=true]{background:linear-gradient(white,#b8ef92);border-color:#78b957;color:#215422}
+#collection button:disabled{cursor:default;color:#476074;background:#dcecf1}
+.hint,#importNote{font-size:14px;margin:14px 20px 18px}
+progress{accent-color:#45ac0c;flex:1;min-width:72px}
+@media(max-width:1100px){nav.glass{display:grid;grid-template-columns:repeat(3,1fr);max-width:660px;margin:auto;border-radius:22px}nav>*{justify-content:center;padding-inline:4px}}
+@media(max-width:760px){
+.wide{margin-top:20px}.wide .bar{gap:5px}.wide .bar button{padding:7px 9px;font-size:12px}
+.wide h2{font-size:17px}.strip,#collection{padding-inline:12px}
+#stamp{margin:0}#reward{width:100%}
+}
+
+/* Compact, one-machine sidebar. The second column holds the percentage. */
+#lab{font-size:13px;scroll-margin-top:14px}
+#lab .strip{display:block;padding:10px 12px 6px}
+#stamp{display:block;font-size:12px;color:#315975;margin-top:3px}
+#machineChoice{width:calc(100% - 24px);max-width:none;margin:3px 12px 5px;font-weight:600}
+.machine{padding:6px 12px 12px}
+.machine h3{font-size:16px;letter-spacing:0;overflow-wrap:anywhere;margin:0 0 6px}
+.meters{display:grid;gap:6px}
+.meters>div{display:grid;grid-template-columns:58px 1fr auto;align-items:center;gap:5px}
+.meters strong{grid-column:3;grid-row:1}
+.meters progress{grid-column:2;grid-row:1;width:100%;min-width:0;height:12px;accent-color:#008fc8}
+#lab details{padding:9px 12px;border-top:1px solid #80bbd7;overflow-wrap:anywhere}
+#lab label{display:block;margin-bottom:6px}
+#snapshot{display:block;width:100%;height:auto;max-width:100%;margin-top:6px;font-size:12px}
+#importNote{margin:6px 0;font-size:12px}

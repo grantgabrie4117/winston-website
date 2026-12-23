@@ -1,118 +1,102 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Winston</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>grantsco4117.net • Home</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="servers.js"></script>
+<!-- Owner-provided fallback for local previews and plain static hosting. -->
+<script defer src="cursors/local.js"></script>
+<script defer src="icons/icons.js"></script>
+<script defer src="announcements.js"></script>
+<script defer src="site.js"></script>
+<link rel="stylesheet" href="reef.css">
+<script defer src="reef.js"></script>
+<script defer src="lab.js"></script>
 </head>
 <body>
-
-    <header>
-        <div class="header-content">
-        <h1>Welcome to grantsco4117.net :D</h1>
-
-            <button class="button-2" role="button">
-            <span class="text">Home</span>
-            </button>
-
-            <a href="/Conan/index.html">
-            <button class="button-2" role="button">
-            <span class="text">Conan Game</span>
-            </button>
-            </a>
-
-            <a href="/Overwatch-BGSU-Stats.html">
-            <button class="button-2" role="button">
-            <span class="text">Overwatch Stats</span>
-            </button>
-            </a>
-
-            <!--<button class="button-2" role="button">
-            <span class="text">Cursors</span>
-            </button>   
-            !-->
+<!-- The original water photograph is the entire habitat. Fish never intercept clicks. -->
+<div id="water" aria-hidden="true"></div>
+<div id="sea" aria-hidden="true"></div>
+<header>
+<h1>grantsco4117<span>.net</span></h1>
+<nav class="glass">
+<a data-icon="home" href="./index.html" aria-current="page"><span>Home</span></a>
+<a data-icon="conan" href="Conan/index.html"><span>Conan Game</span></a>
+<a data-icon="stats" href="Overwatch-BGSU-Stats.html"><span>Overwatch Stats</span></a>
+<button data-icon="aquarium" id="dive"><span>Aquarium</span></button>
+<a data-icon="lab1" href="#lab"><span>Home Lab</span></a>
+<button data-icon="customize" id="custom"><span>Customize</span></button>
+</nav>
+</header>
+<main>
+  <!-- The two columns stack independently. On phones the main column comes first. -->
+  <div class="stack">
+    <section class="glass" id="hub">
+      <div class="bar">
+        <h2 data-icon="server">Server Hub</h2>
+        <button id="copy" title="Copy server address"><span id="address"></span><span id="copyLabel">Copy</span></button>
+        <strong id="status" role="status"></strong>
+        <button id="refresh" aria-label="Refresh server status">Refresh</button>
+      </div>
+      <div id="feedback" role="status"></div>
+      <div class="panel">
+        <div class="hero">
+          <select id="picker" aria-label="Choose server" hidden></select>
+          <div id="edition"></div>
+          <h3 id="game"></h3>
+          <div class="readout"><span id="players"></span><small id="updated"></small></div>
         </div>
-    </header>
+        <details id="roster" hidden><summary>Players online</summary><p></p></details>
+      </div>
+    </section>
+    <section class="glass" id="news">
+      <div class="bar"><h2 data-icon="announcements">Announcements</h2></div>
+      <div class="panel" id="posts"></div>
+    </section>
+  </div>
+  <aside class="stack">
+    <section id="lab" class="glass">
+      <div class="bar"><h2 data-icon="lab">Home Lab</h2><button id="sync">Refresh</button></div>
+      <div class="panel">
+        <div class="strip"><strong id="source"></strong><span id="stamp"></span></div>
+        <select id="machineChoice" aria-label="Select monitored machine" hidden></select>
+        <div id="machines"></div>
+        <details><summary>Connection settings</summary>
+          <p>Run lab.py on your computer for local monitoring. See README.md for setup.</p>
+          <label>Preview a local snapshot <input type="file" id="snapshot" accept=".json"></label>
+          <p id="importNote" role="status">The file stays in this tab. Refresh returns to the configured source.</p>
+        </details>
+      </div>
+    </section>
+    <section class="glass" id="ads">
+      <div class="bar"><h2 data-icon="ads">Ad Archive</h2><button id="shuffle">Random</button></div>
+      <button id="zoom" title="Enlarge ad"><img id="banner" alt=""></button>
+    </section>
+  </aside>
+</main>
+<!-- Only this small toolbar appears in ocean view. The background never resets. -->
+<section id="aquarium" aria-label="Aquarium controls" class="glass wide" hidden>
+  <div class="bar"><button id="back">Home</button><button id="pauseFish">Pause</button><button id="feed">Feed fish</button></div>
+  <details id="inventory" class="panel">
+    <summary><strong id="score"></strong> · Collection</summary>
+    <div class="strip"><progress id="progress" aria-label="Next aquarium unlock"></progress><span id="reward" aria-live="polite"></span></div>
+    <div id="collection" aria-label="Aquarium collection"></div>
+    <p class="hint">Pop bubbles to unlock more. Select an unlocked item to show or hide it. Turn on floating bubbles in Customize if needed.</p>
+  </details>
+</section>
+<footer>© 2026 Grantsco <span>•</span> <button id="pop">Bubbles popped <strong>0</strong></button></footer>
+<dialog id="modal" class="glass" aria-labelledby="title">
+<div class="bar"><h2 id="title"></h2><button id="close" aria-label="Close">×</button></div>
+<div id="preferences" class="panel">
+<label>Mouse cursor <select id="cursor"><option value="system">System default</option></select></label>
+<label>Glass finish <select id="finish"><option value="clear">Ocean glass</option><option value="frost">Frosted</option><option value="solid">Opaque</option></select></label>
+<label>Floating bubbles <input type="checkbox" id="motion"></label>
+<label>Bubble trail <input type="checkbox" id="trail"></label>
+<button id="reset">Restore defaults</button>
+</div>
 
-    <div class="container">
-        <main>
-            <article>
-                <h2>Main Page</h2>
-                <p> Here is the download link to the new minecraft modpack. Using curseforge you can import the .zip file and start playing at play.grantsco4117.net </p>
-            <a href="Minecraft Mod Pack -1.0.zip">
-            <button class="button-2" role="button">
-            <span class="text">Download</span>
-            </button>
-            </a>
-                
-            </article>
-            <section>
-                <h3>Server Map</h3>
-                <iframe src="http://66.61.50.207:1111" width="100%" height="600px" style="border:none;"></iframe>
-    <div>
-
-            </section>
-        
-        </main>
-
-        <aside class="sidebar right">
-            <h2> play.grantsco4117.net</h2>
-                <div id="mc-status">
-                    <p>Status: <span id="status">Loading...</span></p>
-                    <p>Players: <span id="players">-</span></p>
-                <ul id="player-list"></ul>
-                </div>
-            <h3>Advertisement</h3> 
-            <img id="banner" alt="Random Ad" style="width:100%; height:auto;">
-            
-    <script>
-    // Set how many images
-        const adCount = 56; 
-
-    // Pick a random image number
-        const randomAd = Math.floor(Math.random() * adCount) + 1;
-
-    // Build the image path
-        document.getElementById("banner").src = `2000sAds/AD (${randomAd}).jpg`;
-    </script>
-
-        </aside>
-    
-    </div>
-
-    <footer>
-        <p>&copy; 2025 Grantsco. All Rights Reserved.</p>
-    </footer>
-
-</body>
- 
-<script>
-fetch("https://api.mcsrvstat.us/2/play.grantsco4117.net")
-  .then(res => res.json())
-  .then(data => {
-    document.getElementById("status").textContent =
-      data.online ? "Online" : "Offline";
-
-    if (data.online) {
-      document.getElementById("players").textContent =
-        `${data.players.online} / ${data.players.max}`;
-
-      if (data.players.list) {
-        const list = document.getElementById("player-list");
-        data.players.list.forEach(player => {
-          const li = document.createElement("li");
-          li.textContent = player;
-          list.appendChild(li);
-        });
-      }
-    }
-  });
-
-
-</script>
-
-
-
-
-</html>
+<img id="large" alt="">
+</dialog>
+</body></html>
