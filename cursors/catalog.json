@@ -1,0 +1,15 @@
+---
+---
+{% comment %}
+GitHub Pages / Jekyll builds this list from the owner's published files.
+Keep the front matter above so this template runs during deployment.
+{% endcomment %}
+[{% assign separator = "" %}{% for asset in site.static_files %}
+{% assign folder = asset.path | split: "/" %}
+{% assign ext = asset.extname | downcase %}
+{% if folder.size == 3 and folder[1] == "cursors" %}
+{% if ext == ".png" or ext == ".cur" or ext == ".svg" %}
+{{ separator }}{{ asset.name | jsonify }}{% assign separator = "," %}
+{% endif %}
+{% endif %}
+{% endfor %}]
